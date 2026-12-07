@@ -19,7 +19,7 @@
  * would be a lie about the user's data.
  */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `crm-shell-${VERSION}`;
 const RUNTIME = `crm-runtime-${VERSION}`;
 
@@ -85,6 +85,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   if (isPuterAPI(url)) return;                    // let it fail, honestly
+  if (url.origin === self.location.origin && /^\/(api|login)(\/|$)/.test(url.pathname)) return;
 
   // A navigation offline gets the cached shell: the app is a hash router,
   // so index.html is every route.

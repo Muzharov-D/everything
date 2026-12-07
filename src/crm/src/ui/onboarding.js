@@ -52,8 +52,8 @@ export function openOnboarding() {
     append(body, [
       el('div.empty.onboard-hero', {},
         el('img.onboard-mark', { src: './icon-192.png', width: 58, height: 58, alt: '' }),
-        el('h3', {}, 'Your pipeline, your cloud'),
-        el('p', {}, 'Track leads, companies, deals, and follow-ups, and see a forecast you can trust. Stored in your own Puter account, never sold or shared.')
+        el('h3', {}, 'Your pipeline, your server'),
+        el('p', {}, 'Track leads, companies, deals, and follow-ups, and see a forecast you can trust. Stored on your own server, never sold or shared.')
       ),
       el('button.btn.btn-primary.btn-block.btn-tall', {
         type: 'button',

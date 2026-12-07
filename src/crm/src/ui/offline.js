@@ -56,7 +56,7 @@ export function offlineIndicator() {
       type: 'button',
       className: `offline-pill${conflicts ? ' conflict' : off ? ' off' : ''}`,
       'aria-haspopup': 'dialog',
-      title: off ? 'Working offline - changes are saved on this device' : 'Changes waiting to reach your cloud',
+      title: off ? 'Working offline - changes are saved on this device' : 'Changes waiting to reach the server',
       onclick: openOfflineSheet,
     },
       el('span', { html: icon(conflicts ? 'alert' : 'wifiOff', 14, 2.2), 'aria-hidden': 'true' }),
@@ -91,17 +91,17 @@ export async function openOfflineSheet() {
   const blocked = pending.filter((row) => row.conflict).length;
   const note = () => {
     if (!pending.length) {
-      return 'Everything is in your Puter cloud. Anything you change while offline is kept here and sent when you are back.';
+      return 'Everything is on the server. Anything you change while offline is kept here and sent when you are back.';
     }
     if (!blocked) {
-      return 'These changes are saved on this device and will go to your Puter cloud as soon as it answers.';
+      return 'These changes are saved on this device and will go to the server as soon as it answers.';
     }
     if (blocked === pending.length) {
       return pending.length === 1
         ? 'This change is saved on this device, and it is waiting on you: the cloud moved on while you were offline, so only one version of it can stand.'
         : 'These changes are saved on this device, and each is waiting on you: the cloud moved on while you were offline, so only one version of each can stand.';
     }
-    return 'These changes are saved on this device. Most go to your Puter cloud as soon as it answers - the ones marked below need a decision from you first.';
+    return 'These changes are saved on this device. Most go to the server as soon as it answers - the ones marked below need a decision from you first.';
   };
 
   body.append(
@@ -179,12 +179,12 @@ async function decide(key, choice, modal) {
   modal.close();
   const done = await store.resolveConflict(key, choice);
   if (!done) {
-    toast('Couldn’t reach your cloud. It is still waiting', { icon: 'wifiOff' });
+    toast('Couldn’t reach the server. It is still waiting', { icon: 'wifiOff' });
     return;
   }
   toast(choice === 'mine'
-    ? `${kvLabel(key)} on this device is now the version in your cloud`
-    : `${kvLabel(key)} taken from your cloud`, { icon: 'check' });
+    ? `${kvLabel(key)} on this device is now the version in the server`
+    : `${kvLabel(key)} taken from the server`, { icon: 'check' });
 }
 
 /** After a replay attempt: say what happened, once. */
